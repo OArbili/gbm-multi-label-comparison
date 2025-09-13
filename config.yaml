@@ -1,0 +1,133 @@
+# Multi-Label GBM Configuration File
+
+# Dataset Configuration
+dataset:
+  # Path to dataset (if using existing data)
+  data_path: null  # Set to path if using existing dataset
+  
+  # Synthetic data generation parameters
+  synthetic:
+    generate: true
+    n_samples: 5000
+    n_features: 20
+    n_classes: 5
+    n_labels: 2
+    allow_unlabeled: false
+    test_size: 0.2
+    random_state: 42
+    
+  # Feature and label configuration files
+  features_config: "features_config.yaml"
+  labels_config: "labels_config.yaml"
+
+# Hyperparameter Optimization Configuration
+optimization:
+  enabled: true
+  n_trials: 100  # Number of optimization trials per model
+  timeout: 3600  # Maximum optimization time in seconds (1 hour)
+  cv_folds: 5    # Number of cross-validation folds
+  scoring_metric: "roc_auc_macro"  # Primary optimization metric
+  direction: "maximize"  # Optimization direction
+  
+  # XGBoost hyperparameter ranges
+  xgboost:
+    max_depth: [3, 10]
+    learning_rate: [0.01, 0.3]  # log scale
+    n_estimators: [50, 300]
+    subsample: [0.6, 1.0]
+    colsample_bytree: [0.6, 1.0]
+    reg_alpha: [1e-8, 10.0]  # log scale
+    reg_lambda: [1e-8, 10.0]  # log scale
+    min_child_weight: [1, 10]
+  
+  # CatBoost hyperparameter ranges
+  catboost:
+    iterations: [50, 300]
+    depth: [3, 10]
+    learning_rate: [0.01, 0.3]  # log scale
+    l2_leaf_reg: [1e-8, 10.0]  # log scale
+    border_count: [32, 255]
+    bagging_temperature: [0.0, 1.0]
+    random_strength: [1e-8, 10.0]  # log scale
+
+# Model Configuration
+models:
+  xgboost:
+    enabled: true
+    configurations:
+      binary_logistic:
+        objective: "binary:logistic"
+        eval_metric: "logloss"
+        max_depth: 6
+        learning_rate: 0.1
+        n_estimators: 100
+        subsample: 0.8
+        colsample_bytree: 0.8
+        random_state: 42
+      
+      binary_hinge:
+        objective: "binary:hinge"
+        max_depth: 6
+        learning_rate: 0.1
+        n_estimators: 100
+        subsample: 0.8
+        colsample_bytree: 0.8
+        random_state: 42
+      
+      reg_logistic:
+        objective: "reg:logistic"
+        eval_metric: "logloss"
+        max_depth: 6
+        learning_rate: 0.1
+        n_estimators: 100
+        subsample: 0.8
+        colsample_bytree: 0.8
+        random_state: 42
+
+  catboost:
+    enabled: true
+    configurations:
+      logloss:
+        loss_function: "Logloss"
+        iterations: 100
+        depth: 6
+        learning_rate: 0.1
+        random_seed: 42
+        verbose: false
+      
+      crossentropy:
+        loss_function: "CrossEntropy"
+        iterations: 100
+        depth: 6
+        learning_rate: 0.1
+        random_seed: 42
+        verbose: false
+      
+      focal:
+        loss_function: "Focal"
+        iterations: 100
+        depth: 6
+        learning_rate: 0.1
+        random_seed: 42
+        verbose: false
+
+# Output Configuration
+output:
+  results_csv: "model_comparison_results.csv"
+  plots_file: "model_comparison_plots.png"
+  heatmap_file: "model_heatmap.png"
+  synthetic_data_file: "synthetic_data.csv"
+  
+# Evaluation Metrics
+metrics:
+  - hamming_loss
+  - jaccard_score_micro
+  - jaccard_score_macro
+  - f1_score_micro
+  - f1_score_macro
+  - f1_score_weighted
+  - precision_micro
+  - precision_macro
+  - recall_micro
+  - recall_macro
+  - subset_accuracy

@@ -1,0 +1,122 @@
+# Labels Configuration File
+# This file defines the labels/targets for multi-label classification
+
+labels:
+  # Label configuration
+  configuration:
+    type: "multi_label"  # Options: "multi_label", "multi_class", "binary"
+    encoding: "binary"   # Options: "binary", "categorical", "one_hot"
+    
+  # Label definitions
+  definitions:
+    # For synthetic data
+    synthetic:
+      # Number of labels/classes
+      n_classes: 5
+      
+      # Label names (will be auto-generated if not specified)
+      names:
+        - "label_0"
+        - "label_1" 
+        - "label_2"
+        - "label_3"
+        - "label_4"
+      
+      # Label descriptions
+      descriptions:
+        label_0: "First synthetic label representing category A"
+        label_1: "Second synthetic label representing category B"
+        label_2: "Third synthetic label representing category C"
+        label_3: "Fourth synthetic label representing category D"
+        label_4: "Fifth synthetic label representing category E"
+      
+      # Label relationships and correlations
+      correlations:
+        # Define which labels tend to appear together
+        positive_correlations:
+          - ["label_0", "label_1"]  # These labels often appear together
+          - ["label_2", "label_3"]
+        
+        negative_correlations:
+          - ["label_0", "label_4"]  # These labels rarely appear together
+          
+      # Label frequency/distribution for synthetic data
+      frequencies:
+        label_0: 0.3  # 30% of samples will have this label
+        label_1: 0.25 # 25% of samples will have this label
+        label_2: 0.35 # 35% of samples will have this label
+        label_3: 0.2  # 20% of samples will have this label
+        label_4: 0.15 # 15% of samples will have this label
+    
+    # For real datasets (example configuration)
+    real_dataset:
+      # Specify column names that contain the labels
+      label_columns:
+        # - "is_spam"
+        # - "is_promotional"
+        # - "is_urgent"
+        # - "requires_action"
+        
+      # Label mapping (if needed)
+      label_mapping:
+        # Map string labels to binary values
+        # "yes": 1
+        # "no": 0
+        # "true": 1
+        # "false": 0
+        
+  # Label preprocessing
+  preprocessing:
+    # Handle missing labels
+    missing_labels:
+      strategy: "drop"  # Options: "drop", "fill_zero", "fill_mode"
+      
+    # Label balancing
+    balancing:
+      enabled: false
+      method: "smote"  # Options: "smote", "random_oversample", "random_undersample"
+      
+    # Label validation
+    validation:
+      check_empty_labels: true
+      min_label_frequency: 0.01  # Minimum frequency for a label to be included
+      
+  # Evaluation configuration
+  evaluation:
+    # Primary metrics for model selection
+    primary_metrics:
+      - "f1_score_macro"
+      - "jaccard_score_macro"
+      
+    # Threshold optimization
+    threshold_optimization:
+      enabled: true
+      method: "f1"  # Options: "f1", "precision", "recall", "jaccard"
+      
+    # Class-wise analysis
+    per_class_analysis:
+      enabled: true
+      generate_confusion_matrix: true
+      generate_classification_report: true
+      
+  # Label hierarchy (if applicable)
+  hierarchy:
+    enabled: false
+    # Define hierarchical relationships between labels
+    # parent_child_relationships:
+    #   - parent: "category_A"
+    #     children: ["subcategory_A1", "subcategory_A2"]
+    
+  # Multi-label specific settings
+  multi_label_settings:
+    # Average number of labels per sample
+    avg_labels_per_sample: 2
+    
+    # Maximum number of labels per sample
+    max_labels_per_sample: 4
+    
+    # Allow samples with no labels
+    allow_empty_labels: false
+    
+    # Label co-occurrence analysis
+    analyze_cooccurrence: true

@@ -1,0 +1,64 @@
+# Features Configuration File
+# This file defines the features to be used in the multi-label classification
+
+features:
+  # Feature selection configuration
+  selection:
+    method: "all"  # Options: "all", "selected", "auto"
+    
+  # If method is "selected", specify feature names or indices
+  selected_features:
+    # Example for real dataset:
+    # - "feature_1"
+    # - "feature_2"
+    # - "age"
+    # - "income"
+    
+    # For synthetic data, features will be named automatically as feature_0, feature_1, etc.
+    indices: []  # Leave empty to use all features, or specify indices like [0, 1, 2, 5, 10]
+  
+  # Feature preprocessing
+  preprocessing:
+    scaling:
+      enabled: false
+      method: "standard"  # Options: "standard", "minmax", "robust"
+    
+    feature_engineering:
+      enabled: false
+      polynomial_features: false
+      interaction_features: false
+      
+  # Feature types for synthetic data generation
+  synthetic_features:
+    # Define feature types and their properties
+    numerical:
+      count: 15  # Number of numerical features
+      distribution: "normal"  # Options: "normal", "uniform", "exponential"
+      noise_level: 0.1
+      
+    categorical:
+      count: 3  # Number of categorical features
+      categories_per_feature: [3, 4, 5]  # Number of categories for each categorical feature
+      
+    binary:
+      count: 2  # Number of binary features
+      
+  # Feature importance analysis
+  importance_analysis:
+    enabled: true
+    methods:
+      - "permutation"
+      - "shap"  # If SHAP is available
+      
+  # Feature descriptions (for documentation)
+  descriptions:
+    # Example descriptions for synthetic features
+    feature_types:
+      numerical: "Continuous numerical features representing various measurements"
+      categorical: "Categorical features representing different groups or categories"
+      binary: "Binary features representing yes/no or presence/absence conditions"
+    
+    # For real datasets, you can add specific feature descriptions:
+    # feature_1: "Customer age in years"
+    # feature_2: "Annual income in USD"
+    # etc.
